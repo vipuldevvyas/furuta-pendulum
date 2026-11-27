@@ -33,61 +33,61 @@ The firmware uses the same convention. With the pendulum hanging at power-up, th
 
 Let r̂ = (cos θ, sin θ, 0) point along the arm, t̂ = (−sin θ, cos θ, 0) be tangent to the arm's circle, and ẑ point up. The pendulum swings in the t̂–ẑ plane, so its centre of mass is at
 
-$$
+```math
 \mathbf{p} = L_r\,\hat r + l_p \sin\alpha\,\hat t + l_p\cos\alpha\,\hat z .
-$$
+```
 
 Using $\dot{\hat r} = \dot\theta\,\hat t$ and $\dot{\hat t} = -\dot\theta\,\hat r$:
 
-$$
+```math
 \dot{\mathbf p} = (L_r\dot\theta + l_p\cos\alpha\,\dot\alpha)\,\hat t \;-\; l_p\sin\alpha\,\dot\theta\,\hat r \;-\; l_p\sin\alpha\,\dot\alpha\,\hat z
-$$
+```
 
-$$
+```math
 |\dot{\mathbf p}|^2 = L_r^2\dot\theta^2 + 2L_r l_p\cos\alpha\,\dot\theta\dot\alpha + l_p^2\dot\alpha^2 + l_p^2\sin^2\!\alpha\,\dot\theta^2 .
-$$
+```
 
 The rod's angular velocity is $\boldsymbol\omega = \dot\theta\,\hat z + \dot\alpha\,\hat r$. Split along the rod axis and perpendicular to it, the rotational energy about the centre of mass is
 
-$$
+```math
 T_{rot} = \tfrac12 J_{ax}\cos^2\!\alpha\,\dot\theta^2 + \tfrac12 J_{cm}\sin^2\!\alpha\,\dot\theta^2 + \tfrac12 J_{cm}\dot\alpha^2 .
-$$
+```
 
 ## 1.4 Lagrangian
 
 With $J_p = J_{cm} + m_p l_p^2$:
 
-$$
+```math
 T = \tfrac12\big(J_r + m_pL_r^2 + J_p\sin^2\!\alpha + J_{ax}\cos^2\!\alpha\big)\dot\theta^2 + m_pL_rl_p\cos\alpha\,\dot\theta\dot\alpha + \tfrac12 J_p\dot\alpha^2
-$$
+```
 
-$$
+```math
 V = m_p g\, l_p\cos\alpha, \qquad \mathcal L = T - V .
-$$
+```
 
 This gives the mass matrix
 
-$$
+```math
 M(\alpha) = \begin{bmatrix} J_r + m_pL_r^2 + J_p\sin^2\alpha + J_{ax}\cos^2\alpha & m_pL_rl_p\cos\alpha \\ m_pL_rl_p\cos\alpha & J_p\end{bmatrix}.
-$$
+```
 
 ## 1.5 Equations of motion
 
 Apply Euler–Lagrange, $\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q} - \frac{\partial\mathcal L}{\partial q} = Q$, with $\Delta J = J_p - J_{ax}$:
 
-$$
+```math
 M_{11}\ddot\theta + M_{12}\ddot\alpha = \tau_m - \tau_f - 2\Delta J\sin\alpha\cos\alpha\,\dot\theta\dot\alpha + m_pL_rl_p\sin\alpha\,\dot\alpha^2
-$$
+```
 
-$$
+```math
 M_{12}\ddot\theta + J_p\ddot\alpha = \Delta J\sin\alpha\cos\alpha\,\dot\theta^2 + m_pgl_p\sin\alpha - b_p\dot\alpha
-$$
+```
 
 Motor and friction, all at the output shaft (the gearbox is inside the motor and treated as part of it, so N = 1):
 
-$$
+```math
 \tau_m = \frac{K_t}{R}\,(V - K_e\dot\theta), \qquad \tau_f = b_r\dot\theta + \tau_c\,\mathrm{sgn}(\dot\theta).
-$$
+```
 
 The motor's inductance is neglected: its electrical time constant is microseconds against a 1 ms loop. In simulation the Coulomb term is smoothed as $\tau_c\tanh(\dot\theta/0.01)$.
 
@@ -95,15 +95,15 @@ The motor's inductance is neglected: its electrical time constant is microsecond
 
 At α = 0 (sin α ≈ α, cos α ≈ 1, products of rates ≈ 0), define
 
-$$
+```math
 a = J_r + m_pL_r^2 + J_{ax},\quad c = m_pL_rl_p,\quad D = aJ_p - c^2,\quad B_{eq} = \frac{K_tK_e}{R} + b_r,\quad k_g = m_pgl_p .
-$$
+```
 
-$$
+```math
 \dot x = Ax + Bu,\qquad
 A = \begin{bmatrix}0&0&1&0\\0&0&0&1\\0&-\frac{c\,k_g}{D}&-\frac{J_pB_{eq}}{D}&\frac{c\,b_p}{D}\\0&\frac{a\,k_g}{D}&\frac{c\,B_{eq}}{D}&-\frac{a\,b_p}{D}\end{bmatrix},\qquad
 B = \frac{K_t}{R\,D}\begin{bmatrix}0\\0\\J_p\\-c\end{bmatrix}.
-$$
+```
 
 With the measured parameters:
 
@@ -116,15 +116,15 @@ With the measured parameters:
 
 The firmware runs at T_s = 1 ms, so the design is done on the zero-order-hold discretisation:
 
-$$
+```math
 x_{k+1} = \Phi x_k + \Gamma u_k,\qquad \Phi = e^{AT_s},\quad \Gamma = \int_0^{T_s} e^{A\tau}d\tau\,B .
-$$
+```
 
 Minimise $J = \sum_k \big(x_k^TQx_k + R\,u_k^2\big)$. The optimal law is $u_k = -Kx_k$ with
 
-$$
+```math
 K = (R + \Gamma^TP\Gamma)^{-1}\Gamma^TP\Phi,
-$$
+```
 
 where P solves the discrete algebraic Riccati equation $P = \Phi^TP\Phi - \Phi^TP\Gamma(R+\Gamma^TP\Gamma)^{-1}\Gamma^TP\Phi + Q$.
 
@@ -140,9 +140,9 @@ where P solves the discrete algebraic Riccati equation $P = \Phi^TP\Phi - \Phi^T
 
 **Result** ([`design_lqr.m`](../matlab/design_lqr.m) → [`lqr_gains.h`](../matlab/lqr_gains.h)):
 
-$$
+```math
 K = [\,-15.05,\ -193.56,\ -7.07,\ -11.36\,] \quad\text{(V/rad, V/(rad/s))}
-$$
+```
 
 The closed-loop poles are −2.64 ± 2.32j (slow arm pair) and −64.5 ± 41.0j (fast pendulum pair). One degree of pendulum tilt asks for 3.4 V, so the controller is deliberately stiff.
 
@@ -150,9 +150,9 @@ The closed-loop poles are −2.64 ± 2.32j (slow arm pair) and −64.5 ± 41.0j 
 
 The AS5600 gives 4096 counts/rev (0.088°). Velocities come from a windowed difference:
 
-$$
+```math
 \hat{\dot\theta}_k = \frac{\theta_k - \theta_{k-W}}{W\,T_s},\qquad W = 20 .
-$$
+```
 
 This adds about W·T_s/2 = 10 ms of lag, which is small against the 82 ms instability. One count of noise becomes $q/(WT_s) = 0.077$ rad/s, so the α̇ gain turns it into a **0.87 V** step. With W = 5 it would be 3.5 V of chatter. Simulation shows both windows balance, so the firmware keeps W = 20.
 
@@ -160,28 +160,28 @@ This adds about W·T_s/2 = 10 ms of lag, which is small against the 82 ms instab
 
 Take the pendulum energy, zero at upright:
 
-$$
+```math
 E = \tfrac12 J_p\dot\alpha^2 + m_pgl_p(\cos\alpha - 1),\qquad E_{\text{hanging}} = -2m_pgl_p,\quad E_{\text{upright}} = 0 .
-$$
+```
 
 From the second equation of motion (ignoring the small θ̇² term), its rate of change is
 
-$$
+```math
 \dot E = J_p\dot\alpha\ddot\alpha - m_pgl_p\sin\alpha\,\dot\alpha = -\,m_pL_rl_p\cos\alpha\;\dot\alpha\,\ddot\theta \;-\; b_p\dot\alpha^2 .
-$$
+```
 
 So **arm acceleration pumps energy** whenever it opposes $\dot\alpha\cos\alpha$. This is the idea behind Åström & Furuta's energy controller, $\ddot\theta \propto (E_{ref} - E)\,\mathrm{sgn}(\dot\alpha\cos\alpha)$.
 
 Our motor is voltage-driven with a lot of friction, so it can't track an acceleration command directly. The firmware instead commands a **position target** and lets a PD loop produce the acceleration:
 
-$$
+```math
 s = \mathrm{sgn}(\dot\alpha\cos\alpha),\qquad
 f = \mathrm{clamp}\!\left(\frac{E_{\text{off}}\cdot 2m_pgl_p - E}{F_E\cdot 2m_pgl_p},\,-1,\,1\right)
-$$
+```
 
-$$
+```math
 \theta_{ref} = -s\,A\,f,\qquad V = K_P(\theta_{ref} - \theta) - K_D\dot\theta,\quad |V|\le 12 .
-$$
+```
 
 - **f** throttles pumping as E approaches the upright energy, so the pendulum arrives slowly instead of flying over. It reverses sign (brakes) if there is too much energy.
 - **Adaptive amplitude A.** Friction on the real arm was uncertain by about 3×, so no fixed A works everywhere (the fixed-amplitude sweep in `sim_results.txt` found no setting that works at both friction levels). A starts at 40°. At every turning point of α̇, if the swing peak didn't climb at least 2°, A grows by 8°, up to a cap of 100°.
@@ -204,8 +204,8 @@ The 15° / 30° gap is hysteresis, so the controller doesn't flap at the boundar
 
 Coulomb friction makes the arm stick and slip around the setpoint, which shows up as a slow ±5° wobble in simulation. The fix is a feed-forward in the direction of the command, blended in linearly over ±1 V so it can't chatter at u = 0:
 
-$$
+```math
 u \leftarrow u + \mathrm{clamp}(u/1\,\text{V},-1,1)\cdot V_{ff}^{\pm}
-$$
+```
 
 From the motor model, $V_{ff} = \tau_cR/K_t = 1.53$ V; in simulation this cuts arm wobble from ±5.6° to ±0.8°. On the assembled arm the jog test found breakaway at about +4.6 V / −3.5 V, so the firmware uses +3.0 V / −2.1 V. Friction is clearly direction-dependent once the arm and pendulum wiring are on.
