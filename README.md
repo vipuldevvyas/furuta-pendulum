@@ -6,7 +6,10 @@
 
 `TM4C123GH6PM` · `BTS7960 H-bridge` · `2 × AS5600` · `12 V gearmotor` · `MATLAB R2020b` · `C / TivaWare`
 
-<img src="matlab/report/figs/sketch_light.png" width="320" alt="Furuta pendulum sketch: arm angle theta, pendulum angle alpha">
+<img src="docs/images/rig.jpg" width="420" alt="The Furuta pendulum rig: 3D-printed base and arm, pendulum on a bearing-mounted axle, TM4C123 LaunchPad and BTS7960 driver">
+<img src="matlab/report/figs/sketch_light.png" width="300" alt="Furuta pendulum sketch: arm angle theta, pendulum angle alpha">
+
+<sub>The rig (left) and the coordinates used everywhere (right).</sub>
 
 </div>
 
@@ -20,7 +23,7 @@ This repo has the whole build:
 
 | | |
 |---|---|
-| **Mechanical** | arm and pendulum geometry, masses and inertias (SolidWorks + scale) → [`mechanical/`](mechanical/) |
+| **Mechanical** | 3D-printed base and arm (SolidWorks parts included), geometry, masses and inertias → [`mechanical/`](mechanical/) |
 | **Hardware** | part choices and why, full wiring with grounding, power budget → [`hardware/`](hardware/) |
 | **Motor ID** | 7 bench tests on the bare gearmotor → R, Kt, Ke, friction, inertia → [`docs/02_motor_characterisation.md`](docs/02_motor_characterisation.md) |
 | **Theory** | Lagrange equations of motion, linearisation, LQR, energy swing-up, with derivations → [`docs/01_theory.md`](docs/01_theory.md) |

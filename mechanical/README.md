@@ -1,14 +1,19 @@
 # Mechanical design
 
-<img src="../matlab/report/figs/sketch_light.png" width="300" align="right" alt="Furuta pendulum sketch">
+<img src="../docs/images/rig.jpg" width="360" align="right" alt="The assembled rig">
 
 ## Layout
 
-- **Base:** the gearmotor stands vertically; its output shaft is the arm's rotation axis (θ).
-- **Arm:** a hub clamped to the output shaft carries a horizontal axle out to the pendulum pivot, L_r = 78.5 mm from the motor axis.
-- **Pendulum pivot:** a bearing on the end of the arm axle; the pendulum rod is fixed to the rotating side.
-- **Encoders:** AS5600 #1 sits under the motor shaft's diametric magnet; AS5600 #2 sits at the pendulum pivot, facing a magnet on the pendulum's axle. Target air gap ~1–2 mm, magnet centred to ±0.25 mm.
-- **Pendulum:** a 6 mm rod, 135 mm long, pivoting at one end.
+All structural parts are 3D-printed and modelled in SolidWorks (see [CAD](#cad)).
+
+- **Base:** a cylindrical printed housing holds the gearmotor vertically; its output shaft comes up through the lid and is the arm's rotation axis (θ).
+- **Arm (rotating yoke):** a printed yoke on the motor shaft with two bearing housings. A steel axle runs through two ball bearings out to the pendulum, L_r = 78.5 mm from the motor axis.
+- **Pendulum:** a 6 mm steel rod hanging from the end of the axle, pivoting at one end.
+- **Encoders:** AS5600 #1 reads a diametric magnet on the motor shaft. AS5600 #2 is mounted on the yoke at the far end of the pendulum axle, so it turns with the arm and its four wires cross the rotating joint. Target air gap ~1–2 mm, magnet centred to ±0.25 mm.
+
+<br clear="right">
+
+<img src="../matlab/report/figs/sketch_light.png" width="260" align="right" alt="Furuta pendulum sketch">
 
 ## Mass properties
 
@@ -36,9 +41,18 @@ These feed [`matlab/furuta_params.m`](../matlab/furuta_params.m).
 
 ## Not yet accounted for
 
-- Mass of the bearing, magnet and screws at the pendulum pivot (adds to J_r and slightly to J_p). The free-swing test (predicted period 0.602 s) will tell us how much this matters.
+- **The pendulum's bend and the bearing at its tip.** The model treats the pendulum as a straight 27 g, 135 mm rod pivoting at one end. On the rig the rod is bent where it meets the axle and carries a ball bearing at its lower end. If that bearing isn't in the 27 g, the tip mass raises l_p and could roughly double J_p, which slows the unstable pole and changes the LQR gains. To do: weigh the complete pendulum, measure its CoM by balancing it on an edge, and check the free-swing period (model: 0.602 s), then rerun `design_lqr`.
+- Mass of the magnet and screws at the pendulum axle (adds to J_r).
 - Gearbox backlash.
 
 ## CAD
 
-> 📐 SolidWorks parts / assembly and STEP exports go in [`cad/`](cad/).
+SolidWorks parts in [`cad/`](cad/):
+
+| File | Part |
+|---|---|
+| `BottomBase.SLDPRT` | cylindrical base / motor housing |
+| `DiscPart.SLDPRT` | disc part of the base |
+| `UpperNewPart.SLDPRT` | rotating yoke: motor-shaft hub, two bearing housings for the pendulum axle, encoder mount |
+
+> 📐 Assembly file coming. STEP exports welcome for people without SolidWorks.
