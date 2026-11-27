@@ -1,0 +1,93 @@
+﻿Simulation results, 26-Nov-2026 18:48:45 (Kt = 0.127, Jm = 0.81e-4, tau_c = 0.0111)
+
+=== Open loop (upright) ===
+  poles: [0 12.14 -18.2 -5.796]
+  unstable pole 12.14 rad/s  -> time constant 82 ms
+  controllability rank 4 of 4
+  predicted free-swing period, arm held still: 0.602 s (1.66 Hz)
+  max (stall) torque at 12 V: Kt*(V/R - I0) = 80.9 mN m, Coulomb 11 mN m
+
+=== LQR (u = -K x, x = [theta alpha theta_dot alpha_dot]) ===
+  K discrete   : [-15.051 -193.56 -7.067 -11.363]
+  K continuous : [-16 -204.97 -7.4868 -11.976]
+  closed-loop poles (s-plane equiv): [-2.643+2.319i -2.643-2.319i -64.46+41.04i -64.46-41.04i]
+  volts for 1 deg pendulum error: -3.38 V
+  wrote lqr_gains.h
+
+=== Balance from alpha0 = 5 deg, nominal plant ===
+  ideal (exact state, no friction)       OK  a_rms 0.00 deg, th p-p 0 deg, |V|max 12.0
+  realistic, W = 20 ms (firmware now)    OK  a_rms 0.24 deg, th p-p 11 deg, |V|max 12.0
+  realistic, W = 5 ms                    OK  a_rms 0.24 deg, th p-p 9 deg, |V|max 12.0
+  realistic, W = 5 ms + Coulomb FF       OK  a_rms 0.11 deg, th p-p 4 deg, |V|max 12.0
+
+=== Robustness (plant differs from design), alpha0 = 5 deg ===
+W[ms]  Jm       tau_c    bp     | result                      
+20     6.0e-05  0.011    1e-05  | OK  a_rms 0.23 deg, th p-p 11 deg, |V|max 12.0
+20     6.0e-05  0.011    1e-04  | OK  a_rms 0.24 deg, th p-p 11 deg, |V|max 12.0
+20     6.0e-05  0.020    1e-05  | OK  a_rms 0.49 deg, th p-p 21 deg, |V|max 12.0
+20     6.0e-05  0.020    1e-04  | OK  a_rms 0.50 deg, th p-p 22 deg, |V|max 12.0
+20     8.1e-05  0.011    1e-05  | OK  a_rms 0.24 deg, th p-p 11 deg, |V|max 12.0
+20     8.1e-05  0.011    1e-04  | OK  a_rms 0.24 deg, th p-p 11 deg, |V|max 12.0
+20     8.1e-05  0.020    1e-05  | OK  a_rms 0.49 deg, th p-p 22 deg, |V|max 12.0
+20     8.1e-05  0.020    1e-04  | OK  a_rms 0.49 deg, th p-p 22 deg, |V|max 12.0
+20     1.8e-04  0.011    1e-05  | OK  a_rms 0.25 deg, th p-p 11 deg, |V|max 12.0
+20     1.8e-04  0.011    1e-04  | OK  a_rms 0.25 deg, th p-p 11 deg, |V|max 12.0
+20     1.8e-04  0.020    1e-05  | OK  a_rms 0.50 deg, th p-p 22 deg, |V|max 12.0
+20     1.8e-04  0.020    1e-04  | OK  a_rms 0.50 deg, th p-p 22 deg, |V|max 12.0
+5      6.0e-05  0.011    1e-05  | OK  a_rms 0.21 deg, th p-p 8 deg, |V|max 12.0
+5      6.0e-05  0.011    1e-04  | OK  a_rms 0.24 deg, th p-p 8 deg, |V|max 12.0
+5      6.0e-05  0.020    1e-05  | OK  a_rms 0.46 deg, th p-p 21 deg, |V|max 12.0
+5      6.0e-05  0.020    1e-04  | OK  a_rms 0.46 deg, th p-p 20 deg, |V|max 12.0
+5      8.1e-05  0.011    1e-05  | OK  a_rms 0.26 deg, th p-p 9 deg, |V|max 12.0
+5      8.1e-05  0.011    1e-04  | OK  a_rms 0.27 deg, th p-p 9 deg, |V|max 12.0
+5      8.1e-05  0.020    1e-05  | OK  a_rms 0.44 deg, th p-p 20 deg, |V|max 12.0
+5      8.1e-05  0.020    1e-04  | OK  a_rms 0.44 deg, th p-p 21 deg, |V|max 12.0
+5      1.8e-04  0.011    1e-05  | OK  a_rms 0.28 deg, th p-p 11 deg, |V|max 12.0
+5      1.8e-04  0.011    1e-04  | OK  a_rms 0.28 deg, th p-p 11 deg, |V|max 12.0
+5      1.8e-04  0.020    1e-05  | OK  a_rms 0.50 deg, th p-p 21 deg, |V|max 12.0
+5      1.8e-04  0.020    1e-04  | OK  a_rms 0.51 deg, th p-p 22 deg, |V|max 12.0
+
+=== Largest alpha0 caught (nominal plant, realistic) ===
+  W = 20 ms : 31.1 deg
+  W =  5 ms : 32.3 deg
+
+Plot: figs/balance_nominal.png
+
+Adaptive swing-up: A0 40, step 8, cap 100 deg, KP 40, KD 0.4, FE 0.08, ald_max 6
+tau_c    Jm        | result
+0.008    6.0e-05   | OK  caught at 0.6 s, |th|max 62 deg, A reached 56
+0.008    8.1e-05   | OK  caught at 0.6 s, |th|max 65 deg, A reached 56
+0.008    1.8e-04   | OK  caught at 1.2 s, |th|max 82 deg, A reached 64
+0.011    6.0e-05   | OK  caught at 0.6 s, |th|max 61 deg, A reached 56
+0.011    8.1e-05   | OK  caught at 0.6 s, |th|max 63 deg, A reached 56
+0.011    1.8e-04   | OK  caught at 1.1 s, |th|max 77 deg, A reached 64
+0.018    6.0e-05   | OK  caught at 6.7 s, |th|max 117 deg, A reached 100
+0.018    8.1e-05   | OK  caught at 0.8 s, |th|max 69 deg, A reached 64
+0.018    1.8e-04   | OK  caught at 1.3 s, |th|max 76 deg, A reached 64
+0.025    6.0e-05   | OK  caught at 4.9 s, |th|max 100 deg, A reached 100
+0.025    8.1e-05   | OK  caught at 4.7 s, |th|max 110 deg, A reached 100
+0.025    1.8e-04   | OK  caught at 9.4 s, |th|max 103 deg, A reached 100
+0.030    6.0e-05   | OK  caught at 3.4 s, |th|max 58 deg, A reached 80
+0.030    8.1e-05   | OK  caught at 4.4 s, |th|max 82 deg, A reached 88
+0.030    1.8e-04   | OK  caught at 5.8 s, |th|max 114 deg, A reached 100
+0.035    6.0e-05   | OK  caught at 3.1 s, |th|max 67 deg, A reached 64
+0.035    8.1e-05   | OK  caught at 6.2 s, |th|max 88 deg, A reached 100
+0.035    1.8e-04   | no catch in 25 s (|th|max 103, A 100)
+
+17 of 18 cases swung up, caught and held 5 s
+
+A     KP   KD   | Vmax     | tau_c = 0.011 (bench)          tau_c = 0.025 (assembled arm) 
+60    30   0.3  | 12       | OK catch 0.6s |th|max 79       no catch in 20 s, |th|max 73  
+60    30   0.6  | 12       | no catch in 20 s, |th|max 64   no catch in 20 s, |th|max 60  
+60    45   0.3  | 12       | no catch in 20 s, |th|max 83   no catch in 20 s, |th|max 75  
+60    45   0.6  | 12       | OK catch 0.6s |th|max 71       no catch in 20 s, |th|max 64  
+75    30   0.3  | 12       | OK catch 0.7s |th|max 96       no catch in 20 s, |th|max 89  
+75    30   0.6  | 12       | OK catch 0.6s |th|max 81       no catch in 20 s, |th|max 77  
+75    45   0.3  | 12       | OK catch 2.1s |th|max 100      no catch in 20 s, |th|max 92  
+75    45   0.6  | 12       | OK catch 0.6s |th|max 89       no catch in 20 s, |th|max 80  
+90    30   0.3  | 12       | OK catch 0.8s |th|max 109      no catch in 20 s, |th|max 106 
+90    30   0.6  | 12       | FELL after catch t=0.8         no catch in 20 s, |th|max 93  
+90    45   0.3  | 12       | FELL after catch t=0.9         OK catch 13.5s |th|max 105    
+90    45   0.6  | 12       | ARM LIMIT t=0.8                OK catch 2.0s |th|max 99      
+
+No configuration worked for both friction levels.
