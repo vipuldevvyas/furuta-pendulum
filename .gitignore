@@ -17,8 +17,8 @@ slprj/
 *.slxc
 
 # PuTTY session logs from rig debugging (curated logs live in data/)
-testA_*.csv
-run_*.csv
+/testA_*.csv
+/run_*.csv
 
 # OS
 Thumbs.db
